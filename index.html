@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Supermarket Simulator Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Chakra+Petch:wght@700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --app-height: 100%;
+      }
+      html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #020617;
+      }
+      body {
+        font-family: 'Outfit', sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .font-mono-game {
+        font-family: 'Chakra Petch', sans-serif;
+      }
+      @keyframes money-burst {
+        0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+        100% { transform: translate(var(--tw-x), var(--tw-y)) rotate(var(--tw-r)) scale(0); opacity: 0; }
+      }
+      .animate-money-burst {
+        animation: money-burst 0.8s cubic-bezier(0.12, 0, 0.39, 0) forwards;
+      }
+      @keyframes black-friday-pulse {
+        0%, 100% { border-color: #ef4444; box-shadow: 0 0 10px #ef4444; }
+        50% { border-color: #000; box-shadow: 0 0 20px #ef4444; }
+      }
+      .black-friday-active {
+        animation: black-friday-pulse 2s infinite;
+        background: linear-gradient(to bottom, #111, #000) !important;
+      }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar { width: 4px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+      
+      .custom-scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: #334155 transparent;
+      }
+
+      /* Walk Animations */
+      @keyframes walk-happy { 0% { left: -10%; } 100% { left: 110%; } }
+      @keyframes walk-sad { 0% { left: -10%; filter: grayscale(1) brightness(0.7); } 100% { left: 110%; } }
+      .animate-walk-happy { animation: walk-happy linear forwards; }
+      .animate-walk-sad { animation: walk-sad linear forwards; }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+        "react-dom": "https://esm.sh/react-dom@^19.2.4",
+        "react/": "https://esm.sh/react@^19.2.4/",
+        "react": "https://esm.sh/react@^19.2.4",
+        "@heroicons/react/": "https://esm.sh/@heroicons/react@^2.2.0/",
+        "vite": "https://esm.sh/vite@^7.3.1",
+        "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+      }
+    }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-950 text-slate-100">
+    <div id="root" class="h-full overflow-hidden"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script>
+      // Fix for mobile browser address bar height
+      const setAppHeight = () => {
+        document.documentElement.style.setProperty('--app-height', `${window.innerHeight}px`);
+      };
+      window.addEventListener('resize', setAppHeight);
+      setAppHeight();
+    </script>
+  </body>
+</html>
